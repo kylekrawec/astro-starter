@@ -1,46 +1,53 @@
-# Astro Starter Kit: Basics
+# Astro Starter
+
+Personal boilerplate base for new Astro projects. Pre-configured with Tailwind v4, SEO/Schema.org head components, ESLint, and Prettier so a fresh project starts opinionated rather than empty.
+
+## Getting started
+
+Requires Node `>=24.14.0`.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Then update `src/data/site.ts` with the project's name, description, contact info, and OG image.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
 /
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+│   ├── favicon.{ico,svg}
+│   └── fonts/Inter.woff2
+└── src/
+    ├── assets/                  Static assets imported by components
+    ├── components/
+    │   ├── head/                <head> partials: SEO, fonts, color scheme, JSON-LD schema
+    │   └── layout/              Header, Footer
+    ├── data/site.ts             Site-wide config (name, description, address, OG)
+    ├── layouts/Layout.astro
+    ├── lib/                     Shared types and utilities
+    ├── pages/
+    └── styles/global.css        Tailwind entry
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Commands
 
-## 🧞 Commands
+| Command                | Action                                    |
+| :--------------------- | :---------------------------------------- |
+| `npm run dev`          | Start dev server at `localhost:4321`      |
+| `npm run build`        | Build to `./dist/`                        |
+| `npm run preview`      | Build, then preview locally               |
+| `npm run format`       | Format all files with Prettier            |
+| `npm run format:check` | Check formatting without writing          |
+| `npm run astro ...`    | Run Astro CLI (e.g. `astro add`, `check`) |
 
-All commands are run from the root of the project, from a terminal:
+## Customization checklist
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+When forking for a new project:
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Update `name`, `version`, `engines` in `package.json`
+2. Fill in `src/data/site.ts`
+3. Set `site` in `astro.config.mjs`
+4. Replace `public/favicon.*` and the OG image referenced by `site.image`
