@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  /* PRIMATIVE COLOR PALLETE */
+  --clr-white: #ffffff
+
+  /* TYPOGRAPHY */
+  --text-body: 14px;
+
+  /* SEMANTIC COLOR VARIABLES */
+  --background: var(--clr-white);
+  --surface: var(--clr-white);
+  --foreground: var(--clr-white);
+  --accent: var(--clr-white)
+
+  /* Browser UI theming (scrollbars, form elements) */
+  color-scheme: light;
+
+  --inter: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Dark theme overrides */
+:root.dark {
+  --background: var(--clr-white);
+  --surface: var(--clr-white);
+  --foreground: var(--clr-white);
+  --accent: var(--clr-white)
+
+  /* Browser UI theming (scrollbars, form elements) */
+  color-scheme: dark;
+}
+
+@theme {
+  --color-white: var(--clr-white);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+
+  --font-inter: "Inter";
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    color: var(--color-foreground);
+    font-family: var(--font-agrandir-wide);
+    font-size: var(--text-body);
+  }
+}

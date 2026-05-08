@@ -1,0 +1,26 @@
+---
+import { capitalizeWords } from '@/lib/utility.ts';
+
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const siteHref = Astro.site?.href ?? '';
+
+const items = [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: siteHref },
+  ...segments.map((segment, i) => ({
+    '@type': 'ListItem',
+    position: i + 2,
+    name: capitalizeWords(segment.replace(/-/g, ' ')),
+    item: new URL(segments.slice(0, i + 1).join('/'), siteHref).href,
+  })),
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items,
+};
+---
+
+{segments.length > 0 && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}

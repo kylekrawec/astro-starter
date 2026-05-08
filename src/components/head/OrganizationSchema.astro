@@ -1,0 +1,28 @@
+---
+import site from '@/data/site.ts';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${Astro.site?.href}#organization`,
+  name: site.name,
+  url: Astro.site?.href,
+  email: site.email,
+  telephone: `+${site.phone}`,
+  description: site.description,
+  address: {
+    '@type': 'PostalAddress',
+    ...site.address,
+  },
+  logo: {
+    '@type': 'ImageObject',
+    url: new URL(site.image, Astro.site).href,
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: '',
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,89 @@
+---
+import { SEO } from 'astro-seo';
+import Fonts from '@/components/head/Fonts.astro';
+import ColorPreference from '@/components/head/ColorPreference.astro';
+import OrganizationSchema from '@/components/head/OrganizationSchema.astro';
+import WebSiteSchema from '@/components/head/WebsiteSchema.astro';
+import BreadcrumbSchema from '@/components/head/BreadcrumbSchema.astro';
+
+import type { Meta } from '@/lib/types.ts';
+import site from '@/data/site.ts';
+
+interface Props {
+  meta: Meta;
+}
+
+const { meta } = Astro.props;
+import { imageMimeType } from '@/lib/utility.ts';
+const pathname = Astro.url.pathname;
+
+if (!meta.title) {
+  throw new Error(`Head: meta.title is required (${pathname}).`);
+}
+if (!meta.description) {
+  throw new Error(`Head: meta.description is required (${pathname}).`);
+}
+if (meta.image && !meta.imageAlt) {
+  throw new Error(`Head: meta.imageAlt is required when meta.image is set (${pathname}).`);
+}
+
+const ogImage = new URL(meta.image ?? site.image).href;
+const ogImageAlt = meta.imageAlt ?? site.imageAlt;
+const ogImageType = imageMimeType(ogImage) ?? '';
+const canonical = new URL(pathname, Astro.site).href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<Fonts />
+<ColorPreference />
+
+<SEO
+  title={meta.title}
+  titleTemplate={`%s | ${site.name}`}
+  description={meta.description}
+  canonical={canonical}
+  noindex={meta.noindex}
+  nofollow={meta.noindex}
+  openGraph={{
+    basic: {
+      title: meta.title,
+      image: ogImage,
+      type: meta.type ?? 'website',
+      url: canonical,
+    },
+    optional: {
+      description: meta.description,
+      locale: site.locale,
+      siteName: site.name,
+    },
+    image: {
+      url: ogImage,
+      alt: ogImageAlt,
+      type: ogImageType,
+    },
+    article: meta.author ? { authors: [meta.author] } : undefined,
+  }}
+  twitter={{
+    card: 'summary_large_image',
+    title: meta.title,
+    description: meta.description,
+    image: ogImage,
+    imageAlt: ogImageAlt,
+  }}
+/>
+
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/favicon.jpg" />
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta name="generator" content={Astro.generator} />
+
+<OrganizationSchema />
+<WebSiteSchema />
+<BreadcrumbSchema />
